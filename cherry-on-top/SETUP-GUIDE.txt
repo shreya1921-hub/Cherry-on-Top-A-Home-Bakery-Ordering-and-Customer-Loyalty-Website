@@ -1,0 +1,47 @@
+CHERRY ON TOP - SETUP GUIDE
+===========================
+
+PEHLI BAAR (sirf ek baar)
+1. Node.js install karo (LTS version): https://nodejs.org
+   Install ke baad computer/VS Code restart kar lo.
+2. Zip ko extract karo. Ek folder "cherry-on-top" banega.
+
+WEBSITE CHALANE KE 2 TARIKE
+A) Aasan: folder ke andar START.bat par double-click karo.
+   (Pehli baar "npm install" apne aap chalega, 2-5 minute lagte hain. Internet chahiye.)
+B) VS Code se: File > Open Folder > cherry-on-top, phir terminal (Ctrl + ~) mein:
+       npm install        (sirf pehli baar)
+       npm run dev
+
+Jab terminal mein "Local: http://localhost:5173" dikhe, browser mein wahi link kholo.
+Band karne ke liye terminal mein Ctrl + C.
+
+LOGIN
+- Baker: http://localhost:5173/baker-login   (ya website ke neeche footer mein "Baker login")
+         admin@cherryontop.com   password: admin123
+- Customer: website par "Sign up" se naya account banao.
+- Baker aur customer dono alag tab mein saath khul sakte hain.
+
+KHAAS PAGES
+- /coverage      : viva ke liye, har syllabus topic kahan use hua
+- /baker-login   : baker ka login
+- /inspiration   : dessert ideas (third-party API, internet chahiye)
+
+APNI DETAILS (.env file, VS Code mein kholo)
+Phone, email, address, UPI ID, Instagram pehle se bhare hain (UPI aur Instagram demo hain).
+VITE_SHOP_LAT / VITE_SHOP_LNG mein apne ghar ki coordinates daalo (Google Maps mein
+ghar par long-press karke upar ke do number) taaki delivery ka Rs 80/km hisab sahi aaye.
+.env badalne ke baad terminal mein Ctrl + C karke "npm run dev" dobara chalao.
+
+APNA DATA KAHAN SAVE HOTA HAI
+db.json file mein: accounts, orders, feedback, lucky draw, products. Is file ko kabhi delete mat karna.
+Naya zip extract karne se pehle db.json aur .env ki copy bacha lo.
+
+PHOTOS
+- Gallery: public/images/gallery/ mein photo daalo aur src/data/gallery.js mein naam likho.
+- Products: Baker login > Products > Edit > Photo upload.
+- Sample reviews badalne ke liye: src/data/sampleReviews.js
+
+PHONE PAR DEKHNA
+Laptop aur phone ek hi Wi-Fi par ho. Terminal mein jo "Network" link dikhe
+(192.168.x.x wala) wo phone ke browser mein kholo.

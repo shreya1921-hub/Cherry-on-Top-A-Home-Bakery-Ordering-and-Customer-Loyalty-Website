@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cherry on Top - Static Landing Page</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="top">
+    <img src="logo.svg" alt="Cherry on Top logo" width="56" height="56" />
+    <button id="menuBtn" aria-expanded="false" aria-controls="nav">☰</button>
+    <nav id="nav" aria-label="Main">
+      <a href="#flavours">Flavours</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Cherry on Top</h1>
+      <p>Freshly baked home bakery. Baked with Love.</p>
+      <button id="flavourBtn" class="btn">Flavour of the day</button>
+      <p id="flavourOut" aria-live="polite"></p>
+    </section>
+
+    <section id="flavours">
+      <h2>Flavours</h2>
+      <ul class="cards">
+        <li><article><h3>Chocolate Truffle</h3><p>Rich and creamy.</p></article></li>
+        <li><article><h3>Red Velvet</h3><p>Soft with cream cheese.</p></article></li>
+        <li><article><h3>Butterscotch</h3><p>Crunchy caramel.</p></article></li>
+      </ul>
+    </section>
+
+    <section id="about">
+      <h2>About</h2>
+      <p>Everything is freshly prepared. Please order 2 days ahead.</p>
+    </section>
+
+    <section id="contact">
+      <h2>Stay updated</h2>
+      <form id="form">
+        <label for="email">Email</label>
+        <input id="email" type="email" required />
+        <button class="btn">Subscribe</button>
+      </form>
+      <p id="msg" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <footer><p>© Cherry on Top</p></footer>
+  <script src="script.js"></script>
+</body>
+</html>

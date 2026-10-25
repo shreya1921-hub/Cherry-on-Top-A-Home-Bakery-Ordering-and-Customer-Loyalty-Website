@@ -1,0 +1,27 @@
+{
+  "name": "cherry-on-top",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -k -n WEB,API -c magenta,cyan \"vite\" \"json-server --watch db.json --port 3001 --host 0.0.0.0\"",
+    "web": "vite",
+    "api": "json-server --watch db.json --port 3001 --host 0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "axios": "^1.7.7",
+    "qrcode": "^1.5.4",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.26.2",
+    "zustand": "^4.5.5"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.1",
+    "concurrently": "^8.2.2",
+    "json-server": "0.17.4",
+    "vite": "^5.4.8"
+  }
+}
