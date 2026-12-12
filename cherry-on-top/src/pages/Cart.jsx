@@ -30,8 +30,8 @@ export default function Cart() {
               <div className="thumb mini"><ProductImage product={item} /></div>
               <div className="cart-info">
                 <h2>{item.name}</h2>
-                <p className="muted small">{item.size} · {item.flavour}{item.message && ` · "${item.message}"`}</p>
-                <p className="price">₹{item.price} each</p>
+                <p className="muted small">{item.size} · {item.flavour}{item.message && ` · "${item.message}"`}{item.decorations?.length ? ` · Decorations: ${item.decorations.map(d=>d.name).join(', ')}` : ''}</p>
+                <p className="price">₹{item.price} each {item.basePrice != null && <span className="muted small">(base ₹{item.basePrice} + add-ons)</span>}</p>{item.referenceImage && <img className="cart-reference" src={item.referenceImage} alt="Customer cake reference" />}
                 {/* key resets the counter when quantity changes from elsewhere */}
                 <QuantityCounter key={`${item.key}-${item.qty}`} initial={item.qty} onChange={(q) => setQty(item.key, q)} />
               </div>

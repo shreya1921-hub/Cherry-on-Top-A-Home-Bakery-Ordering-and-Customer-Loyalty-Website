@@ -1,8 +1,10 @@
+import { memo } from 'react'
 import { Link } from 'react-router-dom'
 import ProductImage from './ProductImage.jsx'
 
-// Reusable product card (props + composition)
-export default function ProductCard({ product }) {
+// Reusable product card. React.memo: it re-renders only when its product changes,
+// so typing in the search box does not redraw cards that stay on screen.
+function ProductCard({ product }) {
   const { id, name, category, eggless, sizes } = product
   const from = Math.min(...sizes.map((s) => s.price))
 
@@ -19,3 +21,5 @@ export default function ProductCard({ product }) {
     </article>
   )
 }
+
+export default memo(ProductCard)

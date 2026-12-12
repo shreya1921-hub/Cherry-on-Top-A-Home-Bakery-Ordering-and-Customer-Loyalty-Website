@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext.jsx'
 import { CONFIG } from '../config.js'
@@ -15,14 +15,13 @@ const links = [
 ]
 
 export default function Navbar() {
-  const [open, setOpen] = useState(false)
+  // the menu remembers WHICH page it was opened on, so it closes automatically after navigating
+  const [openAt, setOpenAt] = useState(null)
   const { user, admin, logout } = useAuth()
   const location = useLocation()
   const navigate = useNavigate()
   const count = useCartStore((s) => cartCount(s.items))
-
-  // close the mobile menu whenever the page changes
-  useEffect(() => setOpen(false), [location.pathname])
+  const open = openAt === location.pathname
 
   const handleLogout = () => {
     logout()
@@ -37,7 +36,7 @@ export default function Navbar() {
           <span>{CONFIG.name}</span>
         </Link>
 
-        <button className="menu-btn" aria-label="Toggle menu" aria-expanded={open} aria-controls="main-nav" onClick={() => setOpen((o) => !o)}>
+        <button className="menu-btn" aria-label="Toggle menu" aria-expanded={open} aria-controls="main-nav" onClick={() => setOpenAt(open ? null : location.pathname)}>
           {open ? '✕' : '☰'}
         </button>
 

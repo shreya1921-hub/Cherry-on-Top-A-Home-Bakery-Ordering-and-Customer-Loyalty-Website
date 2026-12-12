@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useCallback } from 'react'
 import useFetch from '../../hooks/useFetch.js'
 import Modal from '../../components/Modal.jsx'
 import InputField from '../../components/InputField.jsx'
@@ -33,7 +33,7 @@ export default function AdminProducts() {
       ? { ...product, flavours: product.flavours.join(', '), sizes: sizesToText(product.sizes), image: product.image ?? '' }
       : blank)
   }
-  const close = () => setEditing(null)
+  const close = useCallback(() => setEditing(null), [])
   const setField = (e) => {
     const { name, value, type, checked } = e.target
     setForm((f) => ({ ...f, [name]: type === 'checkbox' ? checked : value }))

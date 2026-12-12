@@ -1,7 +1,8 @@
+import { memo } from 'react'
 import Stars from './Stars.jsx'
 
 // One review. "verified" = real feedback from a completed order (approved by the baker).
-export default function ReviewCard({ review, onPhoto }) {
+function ReviewCard({ review, onPhoto }) {
   const { name, rating, text, source, verified, photos = [] } = review
   return (
     <article className="card review">
@@ -23,3 +24,5 @@ export default function ReviewCard({ review, onPhoto }) {
     </article>
   )
 }
+
+export default memo(ReviewCard)

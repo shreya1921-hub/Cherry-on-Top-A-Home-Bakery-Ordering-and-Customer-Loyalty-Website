@@ -132,7 +132,7 @@ export default function Checkout() {
           userId: user.id,
           customerName: user.name,
           customerMobile: user.mobile,
-          items: items.map(({ name, size, flavour, message, qty, price }) => ({ name, size, flavour, message, qty, price })),
+          items: items.map(({ productId, name, size, flavour, message, qty, price, basePrice, decorations, referenceImage, otherDecoration }) => ({ productId, name, size, flavour, message, qty, price, basePrice, decorations, referenceImage, otherDecoration })),
           total,
           advanceAmount: advance,
           fulfilment: form.fulfilment,

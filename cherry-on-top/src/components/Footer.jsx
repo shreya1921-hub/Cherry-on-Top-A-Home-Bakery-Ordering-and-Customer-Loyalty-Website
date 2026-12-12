@@ -1,3 +1,4 @@
+
 import { Link } from 'react-router-dom'
 import { CONFIG, has } from '../config.js'
 
@@ -9,24 +10,36 @@ export default function Footer() {
           <p className="script">{CONFIG.name}</p>
           <p>{CONFIG.tagline}.</p>
         </div>
+
         <nav aria-label="Footer">
           <h2>Explore</h2>
           <Link to="/menu">Menu</Link>
-          <Link to="/inspiration">Dessert inspiration</Link>
-          <Link to="/signup">Create account</Link>
-          <Link to="/baker-login">Baker login</Link>
+          <Link to="/inspiration">Dessert Inspiration</Link>
+          <Link to="/signup">Create Account</Link>
         </nav>
+
         <div>
-          <h2>Find us</h2>
+          <h2>Find Us</h2>
           <p>{CONFIG.address}</p>
+
           {has(CONFIG.phone) && <p>{CONFIG.phone}</p>}
           {has(CONFIG.email) && <p>{CONFIG.email}</p>}
-          {has(CONFIG.instagram) && <a href={CONFIG.instagram} target="_blank" rel="noreferrer">Instagram</a>}
+
+          {has(CONFIG.instagram) && (
+            <a href={CONFIG.instagram} target="_blank" rel="noreferrer">
+              Instagram
+            </a>
+          )}
+
+          {has(CONFIG.whatsapp) && (
+            <p>{CONFIG.whatsapp}</p>
+          )}
         </div>
       </div>
+
       <p className="copyright">
-        © {new Date().getFullYear()} {CONFIG.name} · Academic project, not a real business
-        {has(CONFIG.ownerName) && ` · Project by ${CONFIG.ownerName}`}
+        © {new Date().getFullYear()} {CONFIG.name}
+        {' '}· Academic project, not a real business
       </p>
     </footer>
   )

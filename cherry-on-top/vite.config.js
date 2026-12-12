@@ -5,4 +5,15 @@ import react from '@vitejs/plugin-react'
 export default defineConfig({
   plugins: [react()],
   server: { host: true },
+  build: {
+    // production config: split libraries into their own files so they are cached separately
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          vendor: ['react', 'react-dom', 'react-router-dom'],
+          state: ['zustand', 'axios'],
+        },
+      },
+    },
+  },
 })

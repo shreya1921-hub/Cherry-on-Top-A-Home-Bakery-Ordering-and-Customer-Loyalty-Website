@@ -1,5 +1,9 @@
 import useFetch from '../../hooks/useFetch.js'
 import { Loader, ErrorBox } from '../../components/StatusMessage.jsx'
+import StatCard from '../../components/dashboard/StatCard.jsx'
+import RecentOrders from '../../components/dashboard/RecentOrders.jsx'
+import StatusBreakdown from '../../components/dashboard/StatusBreakdown.jsx'
+import { advanceToVerify, completedSales, formatINR } from '../../utils/orderStats.js'
 
 export default function AdminDashboard() {
   const customers = useFetch('/users?role=customer')
@@ -17,12 +21,19 @@ export default function AdminDashboard() {
       {loading && <Loader />}
       {error && <ErrorBox message={error} onRetry={() => all.forEach((r) => r.retry())} />}
       {ready && (
-        <div className="stats">
-          <div className="card stat"><strong>{customers.data.length}</strong><span>Registered customers</span></div>
-          <div className="card stat"><strong>{orders.data.length}</strong><span>Total orders</span></div>
-          <div className="card stat"><strong>{orders.data.filter((o) => !o.advanceConfirmed && o.status === 'awaiting_advance').length}</strong><span>Advance to verify</span></div>
-          <div className="card stat"><strong>{feedback.data.filter((f) => f.status === 'pending').length}</strong><span>Feedback to review</span></div>
-        </div>
+        <>
+          <div className="stats">
+            <StatCard label="Registered customers" value={customers.data.length} />
+            <StatCard label="Total orders" value={orders.data.length} />
+            <StatCard label="Advance to verify" value={advanceToVerify(orders.data)} />
+            <StatCard label="Feedback to review" value={feedback.data.filter((f) => f.status === 'pending').length} />
+            <StatCard label="Completed sales" value={formatINR(completedSales(orders.data))} />
+          </div>
+          <div className="two-col dash-grid">
+            <StatusBreakdown orders={orders.data} />
+            <RecentOrders orders={orders.data} />
+          </div>
+        </>
       )}
     </>
   )

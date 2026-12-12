@@ -23,7 +23,7 @@ function RecipeDetails({ id }) {
       <ul className="plain">{ingredients.map(([n, m]) => <li key={n}>{m} {n}</li>)}</ul>
       <h3>Method</h3>
       <p className="small">{meal.strInstructions.slice(0, 700)}{meal.strInstructions.length > 700 && '...'}</p>
-      {meal.strYoutube && <a href={meal.strYoutube} target="_blank" rel="noreferrer">Watch on YouTube</a>}
+      
     </div>
   )
 }

@@ -32,6 +32,7 @@ export const CONFIG = {
   closeHour: 20,
   refundHours: 24,
   advancePercent: 50,
+  mode: env.MODE, // development | production
   deliveryRatePerKm: 80, // estimate shown to customers: rupees per km from the kitchen
   shop: exactShop ?? PEHOWA_CENTRE, // { lat, lng }
   shopIsApprox: !exactShop,
@@ -39,5 +40,10 @@ export const CONFIG = {
 
 // Works on your laptop AND on your phone (same Wi-Fi) because it uses the current host name
 export const API_URL = env.VITE_API_URL || `http://${window.location.hostname}:3001`
+
+// A deployed (https) site cannot use the local port 3001, so production needs VITE_API_URL
+if (env.PROD && !env.VITE_API_URL) {
+  console.warn('VITE_API_URL is not set. Set it to your deployed API address before building for production.')
+}
 
 export const has = (value) => Boolean(value && String(value).trim())

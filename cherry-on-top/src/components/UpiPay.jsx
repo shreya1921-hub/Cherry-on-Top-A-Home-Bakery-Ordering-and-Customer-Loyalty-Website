@@ -1,12 +1,11 @@
 import { useEffect, useState } from 'react'
-import QRCode from 'qrcode'
 import { CONFIG, has } from '../config.js'
 import { useToastStore } from '../store/toastStore.js'
 
 // Shows where to pay the advance: QR code, UPI ID, payment number and a "pay with UPI app" button.
 export default function UpiPay({ amount }) {
   const showToast = useToastStore((s) => s.show)
-  const [qr, setQr] = useState('')
+  const [qrState, setQrState] = useState({ link: '', url: '' })
   const [ownQrFailed, setOwnQrFailed] = useState(false)
 
   const payPhone = CONFIG.payPhone || CONFIG.phone
@@ -15,15 +14,16 @@ export default function UpiPay({ amount }) {
     ? `upi://pay?pa=${encodeURIComponent(CONFIG.upiId)}&pn=${encodeURIComponent(CONFIG.name)}&am=${Number(amount).toFixed(2)}&cu=INR&tn=${encodeURIComponent('Advance - ' + CONFIG.name)}`
     : ''
 
+  const qr = !useOwnQr && qrState.link === upiLink ? qrState.url : ''
+
   // QR is generated from the UPI link, so it already contains the exact amount
   useEffect(() => {
-    if (!upiLink || useOwnQr) {
-      setQr('')
-      return undefined
-    }
+    if (!upiLink || useOwnQr) return undefined
     let cancelled = false
-    QRCode.toDataURL(upiLink, { width: 240, margin: 1 })
-      .then((url) => !cancelled && setQr(url))
+    // code splitting: the qrcode library is downloaded only when a QR is needed
+    import('qrcode')
+      .then(({ default: QRCode }) => QRCode.toDataURL(upiLink, { width: 240, margin: 1 }))
+      .then((url) => !cancelled && setQrState({ link: upiLink, url }))
       .catch(() => {})
     return () => { cancelled = true }
   }, [upiLink, useOwnQr])

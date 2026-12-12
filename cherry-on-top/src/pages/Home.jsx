@@ -3,7 +3,6 @@ import useFetch from '../hooks/useFetch.js'
 import ProductCard from '../components/ProductCard.jsx'
 import { Loader, ErrorBox } from '../components/StatusMessage.jsx'
 import { CONFIG } from '../config.js'
-import Logo from '../components/Logo.jsx'
 import ReviewCard from '../components/ReviewCard.jsx'
 import useReviews from '../hooks/useReviews.js'
 
@@ -31,7 +30,7 @@ export default function Home() {
               <Link to="/signup" className="btn btn-outline">Create account</Link>
             </div>
           </div>
-          <Logo className="hero-logo" size={360} alt={`${CONFIG.name} logo`} />
+          <div className="hero-photo-wrap"><img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1100&q=85" alt="Beautifully decorated celebration cake" /></div>
         </div>
       </section>
 

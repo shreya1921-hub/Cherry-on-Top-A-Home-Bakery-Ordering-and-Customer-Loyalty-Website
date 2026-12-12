@@ -1,39 +1,34 @@
-# Cherry on Top - Home Bakery Website (college project)
+# Cherry on Top – Home Bakery E-commerce
 
-React + Vite front end with a json-server fake backend (data is saved in db.json).
+React + Vite frontend with a Node.js/Express REST API and MySQL database.
 
-## Run it
-1. Install Node.js (LTS) from nodejs.org
-2. Open this folder in VS Code, terminal (Ctrl + ~):
-```
-npm install
-npm run dev
-```
-(or double-click START.bat on Windows). Open http://localhost:5173. Data server runs on port 3001.
-Phone: same Wi-Fi, open the "Network" link shown in the terminal.
+## Main customer features
+- Browse cakes, brownies, cupcakes, jar cakes, cookies, breads, tarts, macarons and desserts.
+- Search, category filtering, eggless filter and price sorting.
+- Cake customisation: multi-select decoration add-ons, transparent add-on prices, reference photo upload and mandatory description for “Other”.
+- Cart, checkout, UPI advance-payment proof, customer accounts and order tracking.
+- Gallery with baker image uploads.
 
-## Logins
-- Customer: Sign up on the website.
-- Baker: http://localhost:5173/baker-login  ->  admin@cherryontop.com / admin123 (change in db.json -> users).
-Baker and customer logins are separate, so both can be open in different tabs of the same browser.
+## Baker dashboard
+- Dashboard, order management, products, customers and feedback moderation.
+- Stock verification with ingredient quantities, low-stock alerts and product recipe consumption mapping.
+- Inventory is deducted once when an order is marked Completed, using a SQL transaction. Configure the ingredient recipe quantities before relying on automatic stock deduction.
 
-## Your details: .env
-Phone, email, address, UPI ID, Instagram, kitchen coordinates (VITE_SHOP_LAT / VITE_SHOP_LNG for the Rs 80/km delivery estimate).
-Restart `npm run dev` after editing. The UPI ID and Instagram link are demo values.
+## Technology
+React 18, Vite, React Router, Zustand, Axios, Express, MySQL 8, mysql2, bcryptjs, Jest and React Testing Library.
 
-## How it works
-- Customer: menu -> cart -> checkout (pickup/delivery, date at least 2 days ahead, time slot, 50% advance, UTR number, payment screenshot) -> order waits for the baker.
-- Baker (Admin): Orders -> Confirm advance -> update status. "Add order" adds phone/WhatsApp/in-person orders linked by mobile number.
-- After an order is Completed, the customer gives feedback (rating, comment, photos). Baker approves it (shown publicly as "Verified order") or rejects spam (the order then stops counting).
-- Loyalty: an order counts only after advance confirmed + completed + feedback. After the 4th, 9th, 14th... counted order the lucky draw wheel opens (7 gifts, equal chance); the gift is added to the next (5th, 10th, 15th...) order automatically.
-- Refund: only if the order is not confirmed within 24 hours of the advance.
+## Run locally
+1. Run `server/schema.sql` in MySQL Workbench.
+2. Copy `.env.example` to `.env` and enter your MySQL password.
+3. Run `npm install`.
+4. Run `npm run seed`.
+5. Run `npm run dev`.
+6. Open `http://localhost:5173`. API health check: `http://localhost:3001/health`.
 
-## Your photos
-- Gallery: put images in public/images/gallery/ and list them in src/data/gallery.js
-- Products: Baker -> Products -> Edit -> upload a photo (or put a file in public/images/products/ and set "image" in db.json)
-- Replace the sample reviews in src/data/sampleReviews.js if you like.
+Detailed instructions: [MYSQL-SETUP.md](MYSQL-SETUP.md).
+DBMS query examples: [server/DBMS-VIVA-QUERIES.sql](server/DBMS-VIVA-QUERIES.sql).
 
-## Viva helper
-Open http://localhost:5173/coverage - every syllabus topic (lectures 1-72) with the file where it is used.
-`static-landing/` is the plain HTML/CSS/JS mini project (open index.html).
-Rules kept in plain files for the testing phase: src/utils/loyalty.js, dateRules.js, delivery.js, validators.js.
+Demo baker login: `admin@cherryontop.com` / `admin123`. Change the demo password before using real data.
+
+## Important
+This is a student project. The MySQL API is intended for local evaluation. Before public deployment, implement server-side role authorization for every admin endpoint, HTTPS, secure image storage, backups, stronger validation and production secrets management.

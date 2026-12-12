@@ -9,7 +9,8 @@ export const useCartStore = create(
       items: [],
       addItem: (item) =>
         set((state) => {
-          const key = [item.productId, item.size, item.flavour, item.message].join('|')
+          const imageSignature = item.referenceImage ? `${item.referenceImage.length}:${item.referenceImage.slice(0, 40)}` : ''
+          const key = [item.productId, item.size, item.flavour, item.message, JSON.stringify(item.decorations || []), imageSignature].join('|')
           const existing = state.items.find((i) => i.key === key)
           if (existing) {
             return { items: state.items.map((i) => (i.key === key ? { ...i, qty: Math.min(10, i.qty + item.qty) } : i)) }

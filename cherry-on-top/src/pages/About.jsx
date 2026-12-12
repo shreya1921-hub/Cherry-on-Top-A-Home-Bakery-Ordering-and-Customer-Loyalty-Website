@@ -14,7 +14,7 @@ export default function About() {
 
       <h2>How we work</h2>
       <ul className="ticks">
-        <li>Orders need {CONFIG.minNoticeDays} days' notice. Need it sooner? Contact us first.</li>
+        <li>Orders need {CONFIG.minNoticeDays} days&apos; notice. Need it sooner? Contact us first.</li>
         <li>A {CONFIG.advancePercent}% advance confirms your order, and we start baking only after we verify it.</li>
         <li>Collect it from our kitchen, or get it delivered. The delivery charge goes directly to the delivery person.</li>
         <li>We are open {hoursText()}.</li>
@@ -25,7 +25,7 @@ export default function About() {
       </ul>
 
       <h2>Our story</h2>
-      <p className="muted">The baker's story will be added here soon.</p>
+      <p className="muted">The baker&apos;s story will be added here soon.</p>
 
       <h2>Contact us</h2>
       <ul className="plain contact-list">

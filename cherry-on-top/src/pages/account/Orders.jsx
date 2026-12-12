@@ -14,7 +14,7 @@ const FEEDBACK_LABEL = { pending: 'Feedback sent, waiting for approval', approve
 
 export default function Orders() {
   const { user } = useAuth()
-  const { orders, feedback, spins, loading, error, reload } = useCustomerOrders(user.mobile)
+  const { orders, feedback, loading, error, reload } = useCustomerOrders(user.mobile)
   const showToast = useToastStore((s) => s.show)
   const [feedbackFor, setFeedbackFor] = useState(null)
   const [draw, setDraw] = useState(null) // { cycle, giftOrderNumber } when the lucky draw popup should show

@@ -28,7 +28,7 @@ export default function AdminAddOrder() {
   const items = useMemo(() => lines.filter((l) => l.productId).map((l) => {
     const p = byId(l.productId)
     const size = p.sizes[l.sizeIndex]
-    return { name: p.name, size: size.label, flavour: l.flavour || p.flavours[0], message: '', qty: l.qty, price: size.price }
+    return { productId: p.id, name: p.name, size: size.label, flavour: l.flavour || p.flavours[0], message: '', qty: l.qty, price: size.price }
   }), [lines, products]) // eslint-disable-line react-hooks/exhaustive-deps
   const total = items.reduce((n, i) => n + i.price * i.qty, 0)
   const defaultAdvance = Math.ceil((total * CONFIG.advancePercent) / 100)

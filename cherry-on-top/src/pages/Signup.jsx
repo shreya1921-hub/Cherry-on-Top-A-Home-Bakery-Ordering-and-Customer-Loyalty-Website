@@ -49,7 +49,7 @@ export default function Signup() {
         <InputField id="name" label="Full name" ref={nameRef} value={form.name} onChange={handleChange} error={errors.name} autoComplete="name" />
         <InputField id="mobile" label="Mobile number" inputMode="numeric" value={form.mobile} onChange={handleChange} error={errors.mobile} hint="10 digits" autoComplete="tel" />
         <InputField id="email" label="Email" type="email" value={form.email} onChange={handleChange} error={errors.email} autoComplete="email" />
-        <InputField id="password" label="Password" type="password" value={form.password} onChange={handleChange} error={errors.password} hint="At least 6 characters" autoComplete="new-password" />
+        <InputField id="password" label="Password" type="password" value={form.password} onChange={handleChange} error={errors.password} hint="At least 8 characters" autoComplete="new-password" />
         {serverError && <p className="error" role="alert">{serverError}</p>}
         <button className="btn full" disabled={busy}>{busy ? 'Creating...' : 'Sign up'}</button>
         <p className="center">Already have an account? <Link to="/login">Login</Link></p>

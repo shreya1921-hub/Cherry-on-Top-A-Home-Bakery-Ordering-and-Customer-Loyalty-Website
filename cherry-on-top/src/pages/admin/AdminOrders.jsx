@@ -70,7 +70,7 @@ export default function AdminOrders() {
                 </p>
               )}
               <ul className="plain">
-                {o.items.map((i, idx) => <li key={idx}>{i.qty} × {i.name} ({i.size}, {i.flavour}){i.message && ` - "${i.message}"`}</li>)}
+                {o.items.map((i, idx) => <li key={idx}>{i.qty} × {i.name} ({i.size}, {i.flavour}){i.message && ` - "${i.message}"`}{i.decorations?.length ? ` · Decorations: ${i.decorations.map(d=>`${d.name} ₹${d.price}`).join(', ')}` : ''}{i.otherDecoration ? ` · Other request: ${i.otherDecoration}` : ''}{i.referenceImage && <> · <button className="link-btn" onClick={()=>setShot(i.referenceImage)}>View cake reference</button></>}</li>)}
               </ul>
               {o.gift && <p className="notice">🎁 Add free gift: <strong>{o.gift}</strong></p>}
               {o.notes && <p className="small">Note: {o.notes}</p>}
@@ -97,7 +97,7 @@ export default function AdminOrders() {
         </ul>
       ) : <p>No orders here.</p>)}
 
-      <Modal open={Boolean(shot)} onClose={() => setShot(null)} title="Payment screenshot" wide>
+      <Modal open={Boolean(shot)} onClose={() => setShot(null)} title="Order image preview" wide>
         {shot && <img className="full-photo" src={shot} alt="Payment screenshot" />}
       </Modal>
     </>
